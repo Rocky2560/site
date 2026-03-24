@@ -1,0 +1,129 @@
+
+"use client";
+
+import { Phone, Mail, Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { useEffect, useRef, useState } from "react";
+import { useToast } from "@/hooks/use-toast";
+
+export function Contact() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const elements = sectionRef.current?.querySelectorAll(".scroll-reveal");
+    elements?.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setIsSubmitting(false);
+    toast({
+      title: "Inquiry Sent!",
+      description: "We'll get back to you as soon as possible.",
+    });
+    (e.target as HTMLFormElement).reset();
+  };
+
+  return (
+    <section id="order" ref={sectionRef} className="py-24 bg-card/30">
+      <div className="container px-6 mx-auto">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16">
+            <div className="scroll-reveal">
+              <h2 className="text-4xl md:text-5xl font-black text-primary mb-6 uppercase tracking-tighter">Get Your Pizza</h2>
+              <p className="text-xl font-headline mb-10 leading-relaxed italic">
+                Ready to taste the difference? Give us a call to place your order for pickup or drop us a line with any questions.
+              </p>
+
+              <div className="space-y-8">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-primary text-primary-foreground flex items-center justify-center rounded-sm shrink-0">
+                    <Phone className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold uppercase tracking-widest text-xs text-muted-foreground mb-1">Call To Order</h3>
+                    <a href="tel:7195550199" className="text-3xl font-black text-primary hover:text-accent transition-colors">
+                      (719) 555-0199
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-accent text-accent-foreground flex items-center justify-center rounded-sm shrink-0">
+                    <Mail className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold uppercase tracking-widest text-xs text-muted-foreground mb-1">General Inquiries</h3>
+                    <p className="text-2xl font-bold font-headline">hello@pioneeroven.com</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-12 p-8 border-2 border-primary/20 bg-background/50 rounded-sm italic">
+                <p className="text-muted-foreground">
+                  "I started Pioneer Oven to bring families back to the dinner table with the smell of fresh pizza baking in the oven. It's about taking a moment, slowing down, and enjoying something real."
+                </p>
+                <p className="mt-4 font-bold">— Proprietor, Pioneer Oven</p>
+              </div>
+            </div>
+
+            <div className="scroll-reveal" style={{ transitionDelay: "200ms" }}>
+              <div className="bg-white p-10 shadow-xl rustic-border">
+                <h3 className="text-2xl font-headline font-black mb-8 border-b border-border pb-4 uppercase tracking-tight">Drop Us A Line</h3>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label htmlFor="name" className="uppercase tracking-widest text-[10px] font-bold">Your Name</Label>
+                      <Input id="name" required className="rounded-none border-primary/20 focus-visible:ring-accent" />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email" className="uppercase tracking-widest text-[10px] font-bold">Your Email</Label>
+                      <Input id="email" type="email" required className="rounded-none border-primary/20 focus-visible:ring-accent" />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="subject" className="uppercase tracking-widest text-[10px] font-bold">Subject</Label>
+                    <Input id="subject" required className="rounded-none border-primary/20 focus-visible:ring-accent" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="message" className="uppercase tracking-widest text-[10px] font-bold">How can we help?</Label>
+                    <Textarea id="message" required className="min-h-[150px] rounded-none border-primary/20 focus-visible:ring-accent" />
+                  </div>
+                  <Button type="submit" disabled={isSubmitting} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-black uppercase tracking-widest py-6 rounded-none h-auto transition-all">
+                    {isSubmitting ? "Sending..." : (
+                      <>
+                        <Send className="w-4 h-4 mr-2" />
+                        Send Message
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

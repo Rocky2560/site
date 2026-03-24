@@ -1,0 +1,35 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-pizza",
+      "description": "A rustic wood-fired style pizza on a wooden board",
+      "imageUrl": "https://picsum.photos/seed/pioneer-hero/1200/800",
+      "imageHint": "rustic pizza"
+    },
+    {
+      "id": "classic-pepperoni",
+      "description": "Classic pepperoni pizza with melted cheese",
+      "imageUrl": "https://picsum.photos/seed/pepperoni/400/300",
+      "imageHint": "pepperoni pizza"
+    },
+    {
+      "id": "margherita",
+      "description": "Fresh basil and tomato margherita pizza",
+      "imageUrl": "https://picsum.photos/seed/margherita/400/300",
+      "imageHint": "margherita pizza"
+    },
+    {
+      "id": "specialty-veggie",
+      "description": "Loaded vegetable pizza with colorful toppings",
+      "imageUrl": "https://picsum.photos/seed/veggie/400/300",
+      "imageHint": "vegetable pizza"
+    },
+    {
+      "id": "specialty-meat",
+      "description": "Meat lovers pizza with sausage and bacon",
+      "imageUrl": "https://picsum.photos/seed/meat/400/300",
+      "imageHint": "meat pizza"
+    }
+  ]
+}
