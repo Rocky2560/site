@@ -3,37 +3,62 @@
 
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-const MENU_DATA = {
-  Pizzas: [
+interface PriceOption {
+  label: string;
+  price: string;
+}
+
+interface MenuItemData {
+  name: string;
+  desc: string;
+  sizes?: PriceOption[];
+  price?: string;
+  img: string;
+}
+
+const MENU_DATA: Record<string, MenuItemData[]> = {
+  "Classic Pizzas": [
     {
       name: "Old Reliable Pepperoni",
       desc: "Loaded with thick-cut pepperoni and our signature 3-cheese blend.",
-      price: "$14 / $18",
+      sizes: [
+        { label: "Medium 12\"", price: "$14.00" },
+        { label: "Large 16\"", price: "$18.00" }
+      ],
       img: "classic-pepperoni"
     },
     {
       name: "Cripple Creek Cheese",
       desc: "A rustic blend of aged mozzarella, parmesan, and provolone on hand-stretched dough.",
-      price: "$12 / $16",
+      sizes: [
+        { label: "Medium 12\"", price: "$12.00" },
+        { label: "Large 16\"", price: "$16.00" }
+      ],
       img: "margherita"
     },
     {
       name: "The Miner's Meat",
       desc: "Italian sausage, smoky bacon, ham, and pepperoni for the hardworking soul.",
-      price: "$18 / $24",
+      sizes: [
+        { label: "Medium 12\"", price: "$18.00" },
+        { label: "Large 16\"", price: "$24.00" }
+      ],
       img: "specialty-meat"
     },
     {
       name: "Scooby",
-      desc: "Loaded with meat, cheese and toppings.",
+      desc: "Loaded with meat, cheese and toppings for a massive appetite.",
       price: "$14.99",
       img: "specialty-meat"
     },
     {
       name: "14\" Combos",
-      desc: "Loaded with toppings of your choice.",
+      desc: "Loaded with toppings of your choice. A perfect balanced meal.",
       price: "$20.00",
       img: "hero-pizza"
     }
@@ -41,13 +66,13 @@ const MENU_DATA = {
   "Pioneer Subs": [
     {
       name: "Pizza Sub",
-      desc: "Salami, Pepperoni, black Olives, Onion, Pepperoncini and Pizza sauce with Mozzarella Cheese on a toasted bun.",
+      desc: "Salami, Pepperoni, black Olives, Onion, Pepperoncini and Pizza sauce with Mozzarella.",
       price: "$11.99",
       img: "pioneer-sub"
     },
     {
       name: "Roast Beef and Cheddar Melt",
-      desc: "6oz of Beef, Cheddar Cheese, Horseradish Cream, Sriracha Chili Sauce and Tangy BBQ on a Toasted Bun.",
+      desc: "6oz of Beef, Cheddar Cheese, Horseradish Cream, Sriracha and Tangy BBQ.",
       price: "$13.99",
       img: "pioneer-sub"
     },
@@ -64,20 +89,8 @@ const MENU_DATA = {
       img: "pioneer-sub"
     },
     {
-      name: "Prospector Sub",
-      desc: "Loaded with Pastrami, Pepper Jack Cheese, Onions and Jalapenos with Mustard and Mayo.",
-      price: "$11.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "Outlaw Sub",
-      desc: "Roast Beef, Roasted Red Pepper, Pepper Jack Cheese and Onion with Chipotle Mayo.",
-      price: "$12.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "American Sub",
-      desc: "Turkey, Ham and Cheddar Cheese with Lettuce Tomato and ranch.",
+      name: "Italian Sub",
+      desc: "Pastrami, Salami, Ham, Provolone, Pepperoncini, Onion, Olives and Lettuce.",
       price: "$11.99",
       img: "pioneer-sub"
     },
@@ -86,54 +99,12 @@ const MENU_DATA = {
       desc: "Meatballs, Pizza Sauce and Mozzarella Cheese on a Toasted Bun.",
       price: "$12.99",
       img: "pioneer-sub"
-    },
-    {
-      name: "Miner Sub",
-      desc: "Roast Beef, Pepper Jack Cheese, Jalapenos and Bell Peppers with Lettuce and Tomato.",
-      price: "$12.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "BLT Sub",
-      desc: "Bacon, Lettuce and Tomato with Mayo on a toasted bun.",
-      price: "$11.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "Reuben Sub",
-      desc: "Pastrami, Swiss Cheese and Sauerkraut with Thousand Island Dressing on a Toasted Bun.",
-      price: "$11.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "Italian Sub",
-      desc: "Pastrami, Salami, Ham, Provolone Cheese, Pepperoncini, Onion, Olives and Lettuce topped with Balsamic Dressing and Basil Pesto.",
-      price: "$11.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "Aloha Sub",
-      desc: "Ham, Bacon, Pineapple, Jalapenos, Lettuce and Tomato with Tangy BBQ Sauce.",
-      price: "$11.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "Chicken Salad Sub",
-      desc: "Shredded Chicken, Celery, Dill Pickles, Water Chestnuts and Onion mixed with Mayo and topped with Lettuce and Tomato.",
-      price: "$12.99",
-      img: "pioneer-sub"
-    },
-    {
-      name: "Veggie Sub",
-      desc: "Portobello Mushrooms, Black Olives, Onion, Green Peppers, Tomatoes, Lettuce, Artichoke Hearts and Provolone Cheese served with Balsamic Dressing and Basil Pesto.",
-      price: "$11.99",
-      img: "pioneer-sub"
     }
   ],
   "Catering & Kids": [
     {
       name: "Submarine Platter",
-      desc: "Variety of subs for catering events.",
+      desc: "Variety of subs for catering events. Perfect for parties.",
       price: "Call for Pricing",
       img: "hero-pizza"
     },
@@ -142,9 +113,68 @@ const MENU_DATA = {
       desc: "Ham or Turkey with your choice of cheese and dressing.",
       price: "$7.99",
       img: "pioneer-kids"
+    },
+    {
+      name: "Veggie Sub",
+      desc: "Portobello Mushrooms, Olives, Onion, Green Peppers, Tomatoes and Provolone.",
+      price: "$11.99",
+      img: "specialty-veggie"
     }
   ]
 };
+
+function MenuItemCard({ item, index }: { item: MenuItemData; index: number }) {
+  const [selectedSize, setSelectedSize] = useState(0);
+  const imgData = PlaceHolderImages.find(p => p.id === item.img) || PlaceHolderImages[0];
+  const currentPrice = item.sizes ? item.sizes[selectedSize].price : item.price;
+
+  return (
+    <Card className="overflow-hidden border-none shadow-xl bg-white scroll-reveal" style={{ transitionDelay: `${index * 50}ms` }}>
+      <div className="relative aspect-[3/2] w-full overflow-hidden">
+        {imgData && (
+          <Image 
+            src={imgData.imageUrl} 
+            alt={item.name} 
+            fill 
+            className="object-cover transition-transform duration-500 hover:scale-105"
+            data-ai-hint={imgData.imageHint}
+          />
+        )}
+      </div>
+      <CardContent className="p-6">
+        <h4 className="text-2xl font-black font-headline text-primary mb-2 uppercase tracking-tight">{item.name}</h4>
+        <p className="text-muted-foreground text-sm leading-relaxed mb-6 h-12 line-clamp-2">
+          {item.desc}
+        </p>
+        
+        {item.sizes && (
+          <div className="flex gap-2 mb-6">
+            {item.sizes.map((size, idx) => (
+              <Button
+                key={idx}
+                variant="outline"
+                size="sm"
+                onClick={() => setSelectedSize(idx)}
+                className={cn(
+                  "flex-1 rounded-none border-primary/20 text-xs font-bold uppercase transition-all",
+                  selectedSize === idx 
+                    ? "bg-primary text-primary-foreground border-primary" 
+                    : "hover:bg-primary/5 text-muted-foreground"
+                )}
+              >
+                {size.label.split(' ')[0]}
+              </Button>
+            ))}
+          </div>
+        )}
+
+        <div className="flex justify-between items-center mt-auto">
+          <span className="text-2xl font-black text-primary">{currentPrice}</span>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export function Menu() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -168,63 +198,36 @@ export function Menu() {
   }, []);
 
   return (
-    <section id="menu" ref={sectionRef} className="py-24">
+    <section id="menu" ref={sectionRef} className="py-24 bg-background">
       <div className="container px-6 mx-auto">
-        <div className="text-center mb-16 scroll-reveal">
-          <span className="text-accent font-bold uppercase tracking-widest text-sm mb-2 block">Our Kitchen</span>
-          <h2 className="text-4xl md:text-5xl font-black text-primary mb-4 uppercase tracking-tighter">The Menu</h2>
-          <p className="text-muted-foreground max-w-xl mx-auto italic">
-            Freshly prepared, rustic mountain flavors. 
-            All pizzas available in 12" Medium or 16" Large sizes (unless noted).
+        <div className="text-center mb-20 scroll-reveal">
+          <span className="text-accent font-bold uppercase tracking-widest text-sm mb-4 block">Our Artisan Kitchen</span>
+          <h2 className="text-5xl md:text-7xl font-black text-primary mb-6 uppercase tracking-tighter">The Menu</h2>
+          <div className="h-1.5 w-32 bg-accent mx-auto mb-8"></div>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto italic font-headline">
+            Crafted with passion in the heart of Cripple Creek. Freshly prepared mountain flavors, yours to bake and enjoy at home.
           </p>
         </div>
 
         {Object.entries(MENU_DATA).map(([category, items], catIdx) => (
-          <div key={category} className="mb-20 last:mb-0">
-            <div className="flex items-center gap-4 mb-10 scroll-reveal">
-              <h3 className="text-3xl font-headline font-black text-primary whitespace-nowrap">{category}</h3>
-              <div className="h-px bg-border flex-1"></div>
+          <div key={category} className="mb-24 last:mb-0">
+            <div className="text-center mb-12 scroll-reveal">
+              <h3 className="text-4xl font-black font-headline text-primary uppercase tracking-tight">{category}</h3>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-16">
-              {items.map((item, idx) => {
-                const imgData = PlaceHolderImages.find(p => p.id === item.img) || PlaceHolderImages[0];
-                return (
-                  <div key={item.name} className="flex gap-6 scroll-reveal" style={{ transitionDelay: `${idx * 50}ms` }}>
-                    <div className="relative w-32 h-32 shrink-0 overflow-hidden rustic-border bg-white p-0">
-                      {imgData ? (
-                        <Image 
-                          src={imgData.imageUrl} 
-                          alt={item.name} 
-                          fill 
-                          className="object-cover"
-                          data-ai-hint={imgData.imageHint}
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-muted flex items-center justify-center text-[10px] text-center p-2">
-                          No Image
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex justify-between items-baseline mb-2 gap-4">
-                        <h4 className="text-xl font-bold font-headline leading-tight">{item.name}</h4>
-                        <span className="text-accent font-black whitespace-nowrap">{item.price}</span>
-                      </div>
-                      <p className="text-muted-foreground text-sm leading-relaxed mb-4">{item.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+              {items.map((item, idx) => (
+                <MenuItemCard key={item.name} item={item} index={idx} />
+              ))}
             </div>
           </div>
         ))}
 
-        <div className="mt-16 text-center scroll-reveal">
-          <div className="inline-block p-8 border-2 border-dashed border-accent/40 bg-accent/5 rounded-sm">
-            <h4 className="text-xl font-bold font-headline mb-2">Build Your Own Pizza</h4>
-            <p className="text-muted-foreground text-sm max-w-md">
-              Want to get creative? Start with a cheese base and add any of our 20+ fresh toppings for just $1.50 each.
+        <div className="mt-20 text-center scroll-reveal">
+          <div className="inline-block p-10 border-4 border-double border-accent/40 bg-accent/5 rounded-sm">
+            <h4 className="text-2xl font-black font-headline text-primary mb-4 uppercase tracking-tight">Custom Creations</h4>
+            <p className="text-muted-foreground max-w-md mx-auto italic">
+              Don't see exactly what you're looking for? Start with our classic cheese base and add any of our premium toppings to build your own masterpiece.
             </p>
           </div>
         </div>
