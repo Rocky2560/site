@@ -1,0 +1,260 @@
+{
+  "entities": {
+    "MenuItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MenuItem",
+      "type": "object",
+      "description": "Represents a single menu item available at Pioneer Take & Bake Pizza, such as a pizza, drink, or side.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the MenuItem entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the menu item (e.g., 'Pepperoni Passion', 'Soda')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short, mouth-watering description of the menu item."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category the menu item belongs to (e.g., 'Classic Pizzas', 'Specialty Pizzas', 'Drinks', 'Desserts')."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL to an image of the menu item, if available.",
+          "format": "uri"
+        },
+        "isPizza": {
+          "type": "boolean",
+          "description": "Indicates if the menu item is a pizza, meaning it will have different sizes and associated prices."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "isPizza"
+      ]
+    },
+    "PizzaSizePrice": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PizzaSizePrice",
+      "type": "object",
+      "description": "Defines available sizes and their corresponding prices for a specific pizza menu item.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PizzaSizePrice entity."
+        },
+        "menuItemId": {
+          "type": "string",
+          "description": "Reference to the MenuItem this size and price combination belongs to. (Relationship: MenuItem 1:N PizzaSizePrice)"
+        },
+        "size": {
+          "type": "string",
+          "description": "The name of the pizza size (e.g., 'Small', 'Medium', 'Large', 'Family')."
+        },
+        "price": {
+          "type": "number",
+          "description": "The monetary price for this specific pizza size."
+        },
+        "serves": {
+          "type": "string",
+          "description": "An optional description of how many people this size typically serves (e.g., 'Serves 1-2 people')."
+        }
+      },
+      "required": [
+        "id",
+        "menuItemId",
+        "size",
+        "price"
+      ]
+    },
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents a customer's placed order, capturing overall order details and its current status.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Order entity."
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "The date and time when the order was placed.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the order (e.g., 'Pending', 'Confirmed', 'Ready for Pickup', 'Completed', 'Cancelled')."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total monetary amount of the order, calculated from all associated OrderItems."
+        },
+        "customerName": {
+          "type": "string",
+          "description": "The name of the customer who placed the order."
+        },
+        "customerEmail": {
+          "type": "string",
+          "description": "The email address of the customer.",
+          "format": "email"
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "The phone number of the customer for contact and order updates."
+        },
+        "pickupTime": {
+          "type": "string",
+          "description": "The requested date and time for order pickup.",
+          "format": "date-time"
+        },
+        "specialInstructions": {
+          "type": "string",
+          "description": "Any special instructions or notes provided by the customer for the order."
+        }
+      },
+      "required": [
+        "id",
+        "orderDate",
+        "status",
+        "totalAmount"
+      ]
+    },
+    "OrderItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "OrderItem",
+      "type": "object",
+      "description": "Represents a single item, including its quantity and specific details, that is part of a customer's order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the OrderItem entity."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to the Order this item belongs to. (Relationship: Order 1:N OrderItem)"
+        },
+        "menuItemId": {
+          "type": "string",
+          "description": "Reference to the MenuItem ordered. (Relationship: MenuItem 1:N OrderItem)"
+        },
+        "pizzaSizePriceId": {
+          "type": "string",
+          "description": "Optional reference to the specific PizzaSizePrice if the ordered item is a pizza with a chosen size. (Relationship: PizzaSizePrice 1:N OrderItem)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of this specific menu item ordered."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "The price of a single unit of the item at the time the order was placed."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "The calculated subtotal for this order item (quantity * unitPrice)."
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "menuItemId",
+        "quantity",
+        "unitPrice",
+        "subtotal"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/menuItems/{menuItemId}",
+        "definition": {
+          "entityName": "MenuItem",
+          "schema": {
+            "$ref": "#/backend/entities/MenuItem"
+          },
+          "description": "Stores individual menu items available at Pioneer Take & Bake Pizza. This collection is publicly readable to allow all users to browse the menu. No specific authorization fields are needed as it's global public data."
+        }
+      },
+      {
+        "path": "/menuItems/{menuItemId}/pizzaSizePrices/{pizzaSizePriceId}",
+        "definition": {
+          "entityName": "PizzaSizePrice",
+          "schema": {
+            "$ref": "#/backend/entities/PizzaSizePrice"
+          },
+          "description": "Stores the available sizes and their corresponding prices for a specific pizza menu item. This is a subcollection of `menuItems` to clearly associate sizes with their parent pizza. It is publicly readable along with the parent menu item.",
+          "params": [
+            {
+              "name": "menuItemId",
+              "description": "The unique identifier of the parent MenuItem."
+            },
+            {
+              "name": "pizzaSizePriceId",
+              "description": "The unique identifier of the specific PizzaSizePrice entry."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores individual orders placed by a specific user. This path uses hierarchical ownership, where access is tied to the `userId` in the path. Each Order document includes a denormalized `ownerId` field (matching `userId`) for authorization independence, enabling direct access checks without requiring parent document reads for security rules. This supports QAPs for listing user-specific orders.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who placed the order."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier of the specific order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/orders/{orderId}/orderItems/{orderItemId}",
+        "definition": {
+          "entityName": "OrderItem",
+          "schema": {
+            "$ref": "#/backend/entities/OrderItem"
+          },
+          "description": "Stores the individual items within a specific user's order. This path continues the hierarchical ownership. Each OrderItem document includes denormalized `ownerId` (matching the `userId` in the path) and `orderId` (matching the `orderId` in the path) for authorization independence, ensuring security rules can validate ownership without traversing parents or using `get()` calls. This structure supports QAPs for listing order items within a specific order.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user who owns the parent order."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier of the parent order."
+            },
+            {
+              "name": "orderItemId",
+              "description": "The unique identifier of the specific item within the order."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The recommended Firestore structure is designed to be secure, scalable, and highly debuggable, adhering to all core design principles and strategy mandates. We will segregate public menu data from private user order data. Menu items and their associated pizza sizes/prices will reside in global, publicly readable collections. User-specific orders and their corresponding order items will be nested under a user's private path. Authorization Independence (CRITICAL) is achieved by denormalizing the `ownerId` (derived from `request.auth.uid`) into both the `Order` and `OrderItem` documents. This eliminates the need for `get()` calls in security rules, ensuring atomic operations and simplifying rule logic. For example, an `OrderItem`'s security rule can simply check `request.auth.uid == resource.data.ownerId` without needing to fetch its parent `Order` document. This also makes `list` operations (QAPs) on user orders and order items efficient and secure, as the `userId` in the path (`/users/{userId}/orders`) inherently filters for the current authenticated user's data. All documents within a collection will share the same security posture, enabling clear and concise security rules. Explicit state modeling is used for order status, and consistent naming conventions are applied throughout the paths and parameters."
+  }
+}

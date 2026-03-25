@@ -1,0 +1,128 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * PIZZA TAKE & BAKE - SECURITY ARCHITECTURE DOCUMENTATION
+     * 
+     * Core Philosophy:
+     * This ruleset implements a dual-access model: Publicly accessible catalog data 
+     * (Menu) and Private, strictly-owned transaction data (Orders). Authorization 
+     * is centered on the verified Identity of the user.
+     * 
+     * Data Structure:
+     * 1. Public Catalog: /menuItems and its subcollections are open for global reading 
+     *    to allow unauthenticated browsing of pizzas and prices.
+     * 2. User Data: All orders are nested under /users/{userId}. This hierarchical 
+     *    structure provides an implicit security boundary.
+     * 
+     * Key Security Decisions:
+     * - Authorization Independence: We use denormalization (storing ownerId directly 
+     *   on Order and OrderItem documents) to ensure security checks are fast and 
+     *   do not require expensive cross-document lookups (get() calls).
+     * - Relational Integrity: On creation, we strictly enforce that internal fields 
+     *   (like ownerId and orderId) match the authenticated user and the URL path.
+     * - Prototyping Flexibility: While ownership is strictly enforced, we do not 
+     *   validate the specific data types or presence of non-security fields to 
+     *   allow for rapid front-end iteration.
+     * - Immutability: Critical relational fields (ownerId) are made immutable 
+     *   after creation to prevent data hijacking.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    /** Checks if the request is coming from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** Checks if the provided ID matches the authenticated user's UID. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** Checks for existing document ownership before an update or delete. */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    /** Verifies a field in the incoming data matches the user's UID. */
+    function isValidOwnerField(fieldName) {
+      return request.resource.data[fieldName] == request.auth.uid;
+    }
+
+    /** Verifies that a field has not been changed during an update. */
+    function isUnchanged(fieldName) {
+      return request.resource.data[fieldName] == resource.data[fieldName];
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Rules for the global menu items catalog.
+     * @path /menuItems/{menuItemId}
+     * @allow Public users to read and list menu items (get, list).
+     * @deny Any user (authenticated or not) from modifying the menu (create, update, delete).
+     * @principle Public Read with Restricted Writes.
+     */
+    match /menuItems/{menuItemId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Implement admin role checks for menu management.
+
+      /**
+       * @description Rules for sizes and prices associated with a specific pizza.
+       * @path /menuItems/{menuItemId}/pizzaSizePrices/{pizzaSizePriceId}
+       * @allow Public users to read specific pizza pricing (get, list).
+       * @deny Modification by any public user or standard customer.
+       * @principle Inherited public read-only posture from parent.
+       */
+      match /pizzaSizePrices/{pizzaSizePriceId} {
+        allow get, list: if true;
+        allow create, update, delete: if false; // TODO: Implement admin role checks for pricing.
+      }
+    }
+
+    /**
+     * @description Rules for user-specific pizza orders.
+     * @path /users/{userId}/orders/{orderId}
+     * @allow Owner of the path to create, read, and manage their own orders.
+     * @deny Users from accessing other users' orders or creating orders for others.
+     * @principle Path-based ownership combined with denormalized ownerId validation.
+     */
+    match /users/{userId}/orders/{orderId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidOwnerField('ownerId');
+      allow update: if isExistingOwner(userId) && isUnchanged('ownerId');
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Rules for individual items within a user's specific order.
+       * @path /users/{userId}/orders/{orderId}/orderItems/{orderItemId}
+       * @allow Owner of the parent order to manage items in that order.
+       * @deny Modification of items in orders belonging to other users.
+       * @principle Strict relational integrity checking (ownerId and orderId).
+       */
+      match /orderItems/{orderItemId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidOwnerField('ownerId') && request.resource.data.orderId == orderId;
+        allow update: if isExistingOwner(userId) && isUnchanged('ownerId') && isUnchanged('orderId');
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+
+    /**
+     * @description Basic user profile protection.
+     * @path /users/{userId}
+     * @allow A user to create and manage their own profile document.
+     * @deny Listing of all users or accessing other users' profiles.
+     * @principle Root-level ownership (Self-Creation).
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}
