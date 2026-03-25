@@ -3,33 +3,45 @@
   "placeholderImages": [
     {
       "id": "hero-pizza",
-      "description": "A rustic wood-fired style pizza on a wooden board",
-      "imageUrl": "https://picsum.photos/seed/pioneer-hero/1200/800",
+      "description": "A gourmet rustic wood-fired pizza with a charred crust and fresh mozzarella on a dark background",
+      "imageUrl": "https://picsum.photos/seed/pioneer-oven-hero-v2/1200/800",
       "imageHint": "rustic pizza"
     },
     {
       "id": "classic-pepperoni",
-      "description": "Classic pepperoni pizza with melted cheese",
-      "imageUrl": "https://picsum.photos/seed/pepperoni/400/300",
+      "description": "Crispy pepperoni pizza with stretching cheese and golden brown crust",
+      "imageUrl": "https://picsum.photos/seed/pioneer-pepperoni-v2/600/400",
       "imageHint": "pepperoni pizza"
     },
     {
       "id": "margherita",
-      "description": "Fresh basil and tomato margherita pizza",
-      "imageUrl": "https://picsum.photos/seed/margherita/400/300",
+      "description": "Fresh margherita pizza with bright green basil and red tomato sauce",
+      "imageUrl": "https://picsum.photos/seed/pioneer-margherita-v2/600/400",
       "imageHint": "margherita pizza"
     },
     {
       "id": "specialty-veggie",
-      "description": "Loaded vegetable pizza with colorful toppings",
-      "imageUrl": "https://picsum.photos/seed/veggie/400/300",
-      "imageHint": "vegetable pizza"
+      "description": "Vibrant vegetable pizza with bell peppers, olives, and red onion",
+      "imageUrl": "https://picsum.photos/seed/pioneer-veggie-v2/600/400",
+      "imageHint": "veggie pizza"
     },
     {
       "id": "specialty-meat",
-      "description": "Meat lovers pizza with sausage and bacon",
-      "imageUrl": "https://picsum.photos/seed/meat/400/300",
+      "description": "Loaded meat pizza with Italian sausage and smoked ham",
+      "imageUrl": "https://picsum.photos/seed/pioneer-meat-v2/600/400",
       "imageHint": "meat pizza"
+    },
+    {
+      "id": "pioneer-sub",
+      "description": "A fresh toasted sub sandwich with sliced meats, cheese, and vegetables",
+      "imageUrl": "https://picsum.photos/seed/pioneer-sub-1/600/400",
+      "imageHint": "sub sandwich"
+    },
+    {
+      "id": "pioneer-kids",
+      "description": "A simple kids meal with a small sandwich and fruit",
+      "imageUrl": "https://picsum.photos/seed/pioneer-kids-1/600/400",
+      "imageHint": "kids meal"
     }
   ]
 }

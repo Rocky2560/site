@@ -6,7 +6,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useEffect, useRef } from "react";
 
 const MENU_DATA = {
-  Classic: [
+  Pizzas: [
     {
       name: "Old Reliable Pepperoni",
       desc: "Loaded with thick-cut pepperoni and our signature 3-cheese blend.",
@@ -18,9 +18,7 @@ const MENU_DATA = {
       desc: "A rustic blend of aged mozzarella, parmesan, and provolone on hand-stretched dough.",
       price: "$12 / $16",
       img: "margherita"
-    }
-  ],
-  Specialty: [
+    },
     {
       name: "The Miner's Meat",
       desc: "Italian sausage, smoky bacon, ham, and pepperoni for the hardworking soul.",
@@ -28,16 +26,122 @@ const MENU_DATA = {
       img: "specialty-meat"
     },
     {
-      name: "Pioneer Garden",
-      desc: "Fresh bell peppers, red onions, mushrooms, black olives, and garden tomatoes.",
-      price: "$16 / $22",
-      img: "specialty-veggie"
+      name: "Scooby",
+      desc: "Loaded with meat, cheese and toppings.",
+      price: "$14.99",
+      img: "specialty-meat"
     },
     {
-      name: "Carr Ave Combo",
-      desc: "Our house special. Sausage, pepperoni, red onions, and fresh mushrooms.",
-      price: "$18 / $24",
+      name: "14\" Combos",
+      desc: "Loaded with toppings of your choice.",
+      price: "$20.00",
       img: "hero-pizza"
+    }
+  ],
+  "Pioneer Subs": [
+    {
+      name: "Pizza Sub",
+      desc: "Salami, Pepperoni, black Olives, Onion, Pepperoncini and Pizza sauce with Mozzarella Cheese on a toasted bun.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Roast Beef and Cheddar Melt",
+      desc: "6oz of Beef, Cheddar Cheese, Horseradish Cream, Sriracha Chili Sauce and Tangy BBQ on a Toasted Bun.",
+      price: "$13.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Club Sub",
+      desc: "Ham, Turkey, Bacon and Cheddar Cheese topped with Lettuce, Tomato and Mayo.",
+      price: "$12.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Tangy Turkey Sub",
+      desc: "Turkey, Bacon and cranberry Sauce with Lettuce, Tomato and Sage Mayo.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Prospector Sub",
+      desc: "Loaded with Pastrami, Pepper Jack Cheese, Onions and Jalapenos with Mustard and Mayo.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Outlaw Sub",
+      desc: "Roast Beef, Roasted Red Pepper, Pepper Jack Cheese and Onion with Chipotle Mayo.",
+      price: "$12.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "American Sub",
+      desc: "Turkey, Ham and Cheddar Cheese with Lettuce Tomato and ranch.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Meatball Sub",
+      desc: "Meatballs, Pizza Sauce and Mozzarella Cheese on a Toasted Bun.",
+      price: "$12.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Miner Sub",
+      desc: "Roast Beef, Pepper Jack Cheese, Jalapenos and Bell Peppers with Lettuce and Tomato.",
+      price: "$12.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "BLT Sub",
+      desc: "Bacon, Lettuce and Tomato with Mayo on a toasted bun.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Reuben Sub",
+      desc: "Pastrami, Swiss Cheese and Sauerkraut with Thousand Island Dressing on a Toasted Bun.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Italian Sub",
+      desc: "Pastrami, Salami, Ham, Provolone Cheese, Pepperoncini, Onion, Olives and Lettuce topped with Balsamic Dressing and Basil Pesto.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Aloha Sub",
+      desc: "Ham, Bacon, Pineapple, Jalapenos, Lettuce and Tomato with Tangy BBQ Sauce.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Chicken Salad Sub",
+      desc: "Shredded Chicken, Celery, Dill Pickles, Water Chestnuts and Onion mixed with Mayo and topped with Lettuce and Tomato.",
+      price: "$12.99",
+      img: "pioneer-sub"
+    },
+    {
+      name: "Veggie Sub",
+      desc: "Portobello Mushrooms, Black Olives, Onion, Green Peppers, Tomatoes, Lettuce, Artichoke Hearts and Provolone Cheese served with Balsamic Dressing and Basil Pesto.",
+      price: "$11.99",
+      img: "pioneer-sub"
+    }
+  ],
+  "Catering & Kids": [
+    {
+      name: "Submarine Platter",
+      desc: "Variety of subs for catering events.",
+      price: "Call for Pricing",
+      img: "hero-pizza"
+    },
+    {
+      name: "Kids Choice",
+      desc: "Ham or Turkey with your choice of cheese and dressing.",
+      price: "$7.99",
+      img: "pioneer-kids"
     }
   ]
 };
@@ -70,15 +174,15 @@ export function Menu() {
           <span className="text-accent font-bold uppercase tracking-widest text-sm mb-2 block">Our Kitchen</span>
           <h2 className="text-4xl md:text-5xl font-black text-primary mb-4 uppercase tracking-tighter">The Menu</h2>
           <p className="text-muted-foreground max-w-xl mx-auto italic">
-            All pizzas available in 12" Medium or 16" Large sizes. 
-            Prepared fresh, you bake it whenever you're ready.
+            Freshly prepared, rustic mountain flavors. 
+            All pizzas available in 12" Medium or 16" Large sizes (unless noted).
           </p>
         </div>
 
         {Object.entries(MENU_DATA).map(([category, items], catIdx) => (
           <div key={category} className="mb-20 last:mb-0">
             <div className="flex items-center gap-4 mb-10 scroll-reveal">
-              <h3 className="text-3xl font-headline font-black text-primary whitespace-nowrap">{category} Varieties</h3>
+              <h3 className="text-3xl font-headline font-black text-primary whitespace-nowrap">{category}</h3>
               <div className="h-px bg-border flex-1"></div>
             </div>
 
@@ -86,7 +190,7 @@ export function Menu() {
               {items.map((item, idx) => {
                 const imgData = PlaceHolderImages.find(p => p.id === item.img) || PlaceHolderImages[0];
                 return (
-                  <div key={item.name} className="flex gap-6 scroll-reveal" style={{ transitionDelay: `${idx * 100}ms` }}>
+                  <div key={item.name} className="flex gap-6 scroll-reveal" style={{ transitionDelay: `${idx * 50}ms` }}>
                     <div className="relative w-32 h-32 shrink-0 overflow-hidden rustic-border bg-white p-0">
                       {imgData ? (
                         <Image 
@@ -118,7 +222,7 @@ export function Menu() {
 
         <div className="mt-16 text-center scroll-reveal">
           <div className="inline-block p-8 border-2 border-dashed border-accent/40 bg-accent/5 rounded-sm">
-            <h4 className="text-xl font-bold font-headline mb-2">Build Your Own</h4>
+            <h4 className="text-xl font-bold font-headline mb-2">Build Your Own Pizza</h4>
             <p className="text-muted-foreground text-sm max-w-md">
               Want to get creative? Start with a cheese base and add any of our 20+ fresh toppings for just $1.50 each.
             </p>
