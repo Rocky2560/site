@@ -1,8 +1,6 @@
-
 "use client";
 
 import { Phone, Utensils } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -44,9 +42,7 @@ export function Navigation() {
         </Link>
       </div>
 
-      <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold shadow-[4px_4px_0px_0px_rgba(137,40,28,1)] active:translate-y-1 active:shadow-none transition-all">
-        <Link href="#order">Order Now</Link>
-      </Button>
+      <div className="w-[140px] hidden md:block" aria-hidden="true" />
     </nav>
   );
 }
