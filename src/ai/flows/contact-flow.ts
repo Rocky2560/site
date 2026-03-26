@@ -7,6 +7,10 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
+
+// --- CHANGE YOUR EMAIL ADDRESS HERE ---
+const COMPANY_EMAIL = "sudipmanandhar2560@gmail.com";
+
 const ContactInquirySchema = z.object({
   name: z.string().min(1, "Name is required"),
   email: z.string().email("Invalid email address"),
@@ -40,7 +44,7 @@ const contactInquiryFlow = ai.defineFlow(
   },
   async (input) => {
     // Simulation: In reality, we would call an email API here.
-    console.log(`[EMAIL SIMULATION] To: hello@pioneeroven.com`);
+    console.log(`[EMAIL SIMULATION] To: ${COMPANY_EMAIL}`);
     console.log(`[EMAIL SIMULATION] From: ${input.name} <${input.email}>`);
     console.log(`[EMAIL SIMULATION] Subject: ${input.subject}`);
     console.log(`[EMAIL SIMULATION] Body: ${input.message}`);
@@ -54,7 +58,7 @@ const contactInquiryFlow = ai.defineFlow(
       Subject: {{subject}}
       Message: {{message}}
       
-      Generate a short, friendly confirmation message (1-2 sentences) thanking them and letting them know we've received their email at hello@pioneeroven.com and will get back to them soon.`,
+      Generate a short, friendly confirmation message (1-2 sentences) thanking them and letting them know we've received their email at ${COMPANY_EMAIL} and will get back to them soon.`,
     });
 
     try {
@@ -67,7 +71,7 @@ const contactInquiryFlow = ai.defineFlow(
       console.error("Genkit error:", error);
       return {
         success: true, // Still returning true for the prototype flow
-        confirmationMessage: "Thanks! Your message has been sent to hello@pioneeroven.com and we'll get back to you soon.",
+        confirmationMessage: `Thanks! Your message has been sent to ${COMPANY_EMAIL} and we'll get back to you soon.`,
       };
     }
   }

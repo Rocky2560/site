@@ -9,6 +9,10 @@ import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { processContactInquiry } from "@/ai/flows/contact-flow";
 
+
+// This should match COMPANY_EMAIL in contact-flow.ts
+const COMPANY_EMAIL = "sudipmanandhar2560@gmail.com";
+
 export function Contact() {
   const sectionRef = useRef<HTMLElement>(null);
   const { toast } = useToast();
@@ -93,7 +97,7 @@ export function Contact() {
                   </div>
                   <div>
                     <h3 className="font-bold uppercase tracking-widest text-xs text-muted-foreground mb-1">General Inquiries</h3>
-                    <p className="text-2xl font-bold font-headline">hello@pioneeroven.com</p>
+                    <p className="text-2xl font-bold font-headline">{COMPANY_EMAIL}</p>
                   </div>
                 </div>
               </div>

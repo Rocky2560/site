@@ -3,32 +3,56 @@
     {
       "id": "hero-pizza",
       "description": "A gourmet rustic wood-fired pizza with a charred crust and fresh mozzarella on a dark background",
-      "imageUrl": "https://picsum.photos/seed/pioneer-oven-hero-v2/1200/800",
+      "imageUrl": "/images/14-combos.png",
       "imageHint": "rustic pizza"
     },
     {
       "id": "classic-pepperoni",
       "description": "Crispy pepperoni pizza with stretching cheese and golden brown crust",
-      "imageUrl": "https://picsum.photos/seed/pioneer-pepperoni-v2/600/400",
+      "imageUrl": "/images/pepporini.png",
       "imageHint": "pepperoni pizza"
     },
     {
       "id": "margherita",
       "description": "Fresh margherita pizza with bright green basil and red tomato sauce",
-      "imageUrl": "https://picsum.photos/seed/pioneer-margherita-v2/600/400",
+      "imageUrl": "/images/pizza.png",
       "imageHint": "margherita pizza"
     },
     {
       "id": "specialty-veggie",
       "description": "Vibrant vegetable pizza with bell peppers, olives, and red onion",
-      "imageUrl": "https://picsum.photos/seed/pioneer-veggie-v2/600/400",
+      "imageUrl": "/images/pizza.png",
       "imageHint": "veggie pizza"
     },
     {
       "id": "specialty-meat",
       "description": "Loaded meat pizza with Italian sausage and smoked ham",
-      "imageUrl": "https://picsum.photos/seed/pioneer-meat-v2/600/400",
+      "imageUrl": "/images/pizza.png",
       "imageHint": "meat pizza"
+    },
+    {
+      "id": "pioneer-sub",
+      "description": "A fresh toasted submarine sandwich with premium toppings",
+      "imageUrl": "/images/pizza-Sub.png",
+      "imageHint": "submarine sandwich"
+    },
+    {
+      "id": "pioneer-kids",
+      "description": "A simple kids meal with a small sandwich and fruit",
+      "imageUrl": "/images/pizza.png",
+      "imageHint": "kids meal"
+    },
+    {
+      "id": "14-combos",
+      "description": "Loaded with toppings of your choice. A perfect balanced meal.",
+      "imageUrl": "/images/14-combos.png",
+      "imageHint": "combo pizza"
+    },
+    {
+      "id": "submarine-platter",
+      "description": "Variety of subs for catering events. Perfect for parties.",
+      "imageUrl": "/images/submarine-platter.png",
+      "imageHint": "sub platter"
     }
   ]
 }

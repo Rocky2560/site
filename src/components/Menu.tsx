@@ -8,6 +8,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+
 interface PriceOption {
   label: string;
   price: string;
@@ -60,7 +61,7 @@ const MENU_DATA: Record<string, MenuItemData[]> = {
       name: "14\" Combos",
       desc: "Loaded with toppings of your choice. A perfect balanced meal.",
       price: "$20.00",
-      img: "hero-pizza"
+      img: "14-combos"
     }
   ],
   "Pioneer Subs": [
@@ -106,7 +107,7 @@ const MENU_DATA: Record<string, MenuItemData[]> = {
       name: "Submarine Platter",
       desc: "Variety of subs for catering events. Perfect for parties.",
       price: "Call for Pricing",
-      img: "hero-pizza"
+      img: "submarine-platter"
     },
     {
       name: "Kids Choice",
