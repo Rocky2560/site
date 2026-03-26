@@ -48,4 +48,4 @@ npm run genkit:dev
 - `src/components`: Reusable UI components (including ShadCN).
 - `src/ai`: Genkit AI flows and configurations.
 - `src/firebase`: Firebase client initialization and custom hooks.
-- `src/lib`: Utility functions and placeholder data.
+- `src/lib`: Utility functions and placeholder data.# site
